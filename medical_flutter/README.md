@@ -40,7 +40,7 @@ Sau khi đăng nhập, ứng dụng đọc vai trò từ token và chỉ hiện 
 | U3 Phòng Vật tư | `vattu@demo.vn` | **Thêm thiết bị** và hiển thị mã QR; **Cảnh báo bảo dưỡng** (7/15/30 ngày); **Nghiệm thu sửa chữa** hoặc **Ghi kết quả bảo dưỡng** kèm chi phí |
 | U4 Quản trị | `admin@gmail.com` | Xem danh mục; quản lý tài khoản thực hiện qua API |
 
-Mật khẩu demo: `123456`. Mọi vai trò đều xem được danh sách thiết bị, khoa phòng, nhân viên, thông báo, thống kê và lịch sử từng thiết bị.
+Mật khẩu demo: `123456`. Mọi vai trò đều xem được danh sách thiết bị, khoa phòng, nhân viên, thông báo và lịch sử từng thiết bị.
 
 Khi báo hỏng, ứng dụng gửi kèm `request_id`; nếu mất mạng và gửi lại, máy chủ không tạo bản ghi trùng.
 
@@ -48,7 +48,7 @@ Khi báo hỏng, ứng dụng gửi kèm `request_id`; nếu mất mạng và g�
 
 | Thư mục `lib/` | Trách nhiệm |
 | --- | --- |
-| `screen/` | Giao diện: đăng nhập, trang chủ, danh sách và chi tiết thiết bị, quét QR, thông báo, thống kê, hồ sơ cá nhân |
+| `screen/` | Giao diện: đăng nhập, trang chủ, danh sách và chi tiết thiết bị, quét QR, thông báo, hồ sơ cá nhân |
 | `screen/workflow/` | Biểu mẫu nghiệp vụ: thêm thiết bị, kết quả kiểm tra, nghiệm thu, cảnh báo bảo dưỡng |
 | `cubit/` | Quản lý trạng thái màn hình (flutter_bloc) |
 | `provider/` | Số liệu thống kê trên trang chủ (provider) |

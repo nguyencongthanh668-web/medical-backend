@@ -15,7 +15,12 @@ Repository gồm hai phần của đồ án "Hệ thống quản lý thiết b�
 
 Yêu cầu Node.js **22 trở lên**, npm và MySQL/MariaDB của XAMPP có database `medical_device_db`. Không cần cài thêm thư viện: JWT, băm mật khẩu và bộ lập lịch dùng sẵn `node:crypto`, `setTimeout` của Node.js.
 
-1. Bật **MySQL** trong XAMPP Control Panel (không cần Apache, server Node.js tự phục vụ API).
+1. Bật **MySQL** của XAMPP bằng lệnh dưới đây và giữ nguyên cửa sổ lệnh (không cần Apache, server Node.js tự phục vụ API). Khi dùng xong, bấm **Stop** ở dòng MySQL trong XAMPP Control Panel.
+
+   ```powershell
+   cd C:\xampp
+   mysql\bin\mysqld --defaults-file=mysql\bin\my.ini --standalone
+   ```
 2. Mở thư mục `medical-backend` trong VS Code, mở terminal tại thư mục chứa `package.json`, cài thư viện:
 
    ```powershell
@@ -52,7 +57,7 @@ Yêu cầu Node.js **22 trở lên**, npm và MySQL/MariaDB của XAMPP có data
 6. Khởi động server: `npm start` (hoặc `npm run dev` khi lập trình). Server chạy bộ quét hạn bảo dưỡng ngay khi khởi động và mỗi ngày lúc `ALERT_SCAN_HOUR` giờ.
 7. (Tùy chọn) Chạy ứng dụng web cùng địa chỉ với API: trong thư mục `medical_flutter` chạy `flutter build web`, chép toàn bộ `build/web` vào `medical-backend/public/`, rồi khởi động lại server. Mở `http://localhost:3000/`, ở màn hình liên kết giữ nguyên `http://localhost:3000/` và đăng nhập bằng tài khoản ở bước 5. Khi chưa có `public/`, đường dẫn `/` trả về JSON kiểm tra sức khỏe (luôn có ở `/api/health`).
 
-Kiểm tra: `npm run check` (cú pháp) và `npm test` (65 ca kiểm thử với database giả, không đụng dữ liệu thật).
+Kiểm tra: `npm run check` (cú pháp) và `npm test` (66 ca kiểm thử với database giả, không đụng dữ liệu thật).
 
 ## 2. Kiến trúc mã nguồn
 

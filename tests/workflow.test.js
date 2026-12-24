@@ -174,6 +174,24 @@ test('TC-05: lịch sử gom báo hỏng, kiểm tra, nghiệm thu và tổng ch
     assert.deepEqual(response.body.data.events.map(e => e.kind), ['repair', 'inspection', 'fault', 'fault', 'maintenance']);
 });
 
+test('TC-05: báo hỏng, kiểm tra, nghiệm thu trong cùng một ngày vẫn đúng thứ tự', async t => {
+    const at = (h) => new Date(2026, 9, 5, h);
+    const db = createDatabaseStub([
+        findEquipment('active'),
+        { sql: /FROM notifications n LEFT JOIN users u/, result: [{ id: 'f1', created_at: at(8), data_content: 'Không bơm khí' }] },
+        { sql: /FROM inspection_results i LEFT JOIN users u/, result: [{ id: 41, inspected_at: at(9), cause: 'Hỏng van', decision: 'in_house' }] },
+        { sql: /FROM maintenance_records r LEFT JOIN users u/, result: [
+            { id: 9, type: 'repair', result: 'pass', cost: '350000', completed_at: at(0), created_at: at(10) },
+            { id: 8, type: 'maintenance', result: 'pass', cost: '0', completed_at: new Date(2026, 9, 4), created_at: at(11) }
+        ] }
+    ]);
+    const request = await startTestApp(t, db);
+    const { events } = (await request('/api/v1/equipments/7/history', { as: 'department' })).body.data;
+    assert.deepEqual(events.map(e => e.kind), ['repair', 'inspection', 'fault', 'maintenance']);
+    assert.equal(events[0].time, at(0).toISOString());
+    assert.equal('order' in events[0], false);
+});
+
 test('U4 tạo tài khoản và đổi vai trò; vai trò khác không được', async t => {
     const db = createDatabaseStub([
         { sql: /^SELECT \* FROM users WHERE email = \?/, params: ['ktv2@benhvien.vn'], result: [] },

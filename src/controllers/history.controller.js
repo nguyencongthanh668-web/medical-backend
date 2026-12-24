@@ -5,6 +5,15 @@ const DECISION_LABELS = { self_fix: 'Tự khắc phục', in_house: 'Sửa nội
 
 const iso = (v) => (v ? new Date(v).toISOString() : null);
 
+// Ngày hoàn thành không có giờ: lấy cuối ngày đó, hoặc giờ lưu nếu nghiệm thu ngay trong ngày.
+function recordOrder(r) {
+    if (!r.completed_at) return iso(r.created_at);
+    const endOfDay = new Date(r.completed_at);
+    endOfDay.setHours(23, 59, 59, 999);
+    const saved = r.created_at ? new Date(r.created_at) : endOfDay;
+    return iso(saved < endOfDay ? saved : endOfDay);
+}
+
 // Lịch sử thiết bị trên dòng thời gian (FR-05, UC-05): gom báo hỏng, kết quả kiểm tra và nghiệm thu.
 function createHistoryController({ equipmentRepository, notificationRepository, inspectionRepository, recordRepository }) {
     async function list(req, res) {
@@ -29,13 +38,14 @@ function createHistoryController({ equipmentRepository, notificationRepository, 
                 person: i.user_name || null
             })),
             ...records.map(r => ({
-                kind: r.type === 'maintenance' ? 'maintenance' : 'repair', id: r.id, time: iso(r.completed_at),
+                kind: r.type === 'maintenance' ? 'maintenance' : 'repair', id: r.id, time: iso(r.completed_at), order: recordOrder(r),
                 title: r.type === 'maintenance' ? 'Bảo dưỡng' : 'Sửa chữa, nghiệm thu',
                 detail: `Nghiệm thu ${r.result === 'pass' ? 'đạt' : 'không đạt'}${r.performed_by ? ` – Thực hiện: ${r.performed_by}` : ''}`,
                 person: r.user_name || null, result: r.result, cost: Number(r.cost) || 0,
                 document_url: r.document_url || null
             }))
-        ].sort((a, b) => String(b.time).localeCompare(String(a.time)));
+        ].sort((a, b) => String(b.order || b.time).localeCompare(String(a.order || a.time)))
+            .map(({ order, ...event }) => event);
 
         const summary = {
             failure_count: faults.length,

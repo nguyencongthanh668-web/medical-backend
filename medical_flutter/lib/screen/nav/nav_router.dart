@@ -3,7 +3,6 @@ import 'package:medical_device_tracking/extension/extension_on_buildcontext.dart
 import 'package:medical_device_tracking/screen/home/home_screen.dart';
 import 'package:medical_device_tracking/screen/notification/notification_screen.dart';
 import 'package:medical_device_tracking/screen/profile/profile_screen.dart';
-import 'package:medical_device_tracking/screen/statistical/statistical_screen.dart';
 
 class NavRouter extends StatefulWidget {
   const NavRouter({super.key});
@@ -17,7 +16,6 @@ class _NavRouterState extends State<NavRouter> {
 
   final pages = [
     const HomeScreen(),
-    const StatisticalScreen(),
     const NotificationScreen(),
     const ProfileScreen(),
   ];
@@ -59,9 +57,8 @@ class CustomBottomNav extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
           _navItem(context, 0, Icons.home_rounded, "Trang chủ"),
-          _navItem(context, 1, Icons.analytics_outlined, 'Thống kê'),
-          _navItem(context, 2, Icons.notifications, 'Thông báo'),
-          _navItem(context, 3, Icons.person_rounded, "Cá nhân"),
+          _navItem(context, 1, Icons.notifications, 'Thông báo'),
+          _navItem(context, 2, Icons.person_rounded, "Cá nhân"),
         ],
       ),
     );
