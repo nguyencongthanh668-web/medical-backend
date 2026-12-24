@@ -35,7 +35,7 @@ class _ListDeviceWidgetState extends State<ListDeviceWidget> {
             itemBuilder: (context, index) {
               return DeviceCard(
                 title: state.listDevice![index].title,
-                model: state.listDevice![index].serial,
+                model: state.listDevice![index].model ?? '',
                 serial: state.listDevice![index].serial,
                 status: state.listDevice![index].status,
                 deviceInfo: state.listDevice![index],

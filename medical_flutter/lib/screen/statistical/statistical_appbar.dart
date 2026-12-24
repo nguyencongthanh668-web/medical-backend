@@ -20,7 +20,7 @@ class StatisticalAppbar extends StatelessWidget {
                 children: [
                   SizedBox(width: context.base * 0.05,),
                   Text(
-                    'Thông tin cá nhân',
+                    'Thống kê',
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
                       fontSize: context.base * 0.058,

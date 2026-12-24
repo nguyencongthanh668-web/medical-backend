@@ -50,7 +50,7 @@ class _NotificationWidgetState extends State<NotificationWidget> {
                 title: state.listNotification![index].data.content,
                 description: state.listNotification![index].data.content,
                 level: 'Quan trọng',
-                time: DateFormat('dd/MM/yyyy').format(DateTime.now()),
+                time: DateFormat('dd/MM/yyyy').format(state.listNotification![index].createdAt.toLocal()),
               );
             },
           );

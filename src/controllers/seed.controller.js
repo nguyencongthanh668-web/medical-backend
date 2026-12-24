@@ -12,7 +12,7 @@ function randomDate(yearsBack) {
 }
 
 function createSeedController(equipmentRepository) {
-    // API tương thích với bản gốc: XÓA TOÀN BỘ medical_equipments rồi tạo 455 thiết bị mẫu.
+    // API tạo dữ liệu mẫu: XÓA TOÀN BỘ medical_equipments rồi tạo 455 thiết bị mẫu.
     // Chỉ sử dụng trên database thử nghiệm có thể xóa bỏ.
     function seed(req, res) {
         equipmentRepository.truncateAll((err) => {

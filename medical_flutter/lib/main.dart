@@ -66,9 +66,13 @@ class MedicalDeviceTrackingApp extends StatelessWidget {
             BlocProvider(create: (_) => ProfileCubit()),
             BlocProvider(create: (_) => LogoutCubit(),)
           ],
-          child: const MaterialApp(
+          child: MaterialApp(
             debugShowCheckedModeBanner: false,
-            home: SplashScreen(),
+            theme: ThemeData(
+              scaffoldBackgroundColor: Colors.white,
+              dialogTheme: const DialogThemeData(backgroundColor: Colors.white),
+            ),
+            home: const SplashScreen(),
           ),
         ),
       ),

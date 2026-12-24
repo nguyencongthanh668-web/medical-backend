@@ -1,8 +1,8 @@
 # Medical Backend
 
-Backend quản lý trang thiết bị y tế dùng Node.js, Express và MySQL, được tách từ `index.js` của [repository gốc](https://github.com/nguyencongthanh668-web/medical-backend), commit `2bb323b195a9004e4816b8c5d0eb03e24ab1cdde`.
+Backend quản lý trang thiết bị y tế dùng Node.js, Express và MySQL.
 
-`index.js` là điểm khởi động; mã ứng dụng nằm trong `src/` theo kiến trúc phân tầng routes → controllers → repositories (Hình 3.2 của báo cáo). Bản hiện tại hiện thực đầy đủ FR-01 đến FR-06 và phân quyền NFR-06 của báo cáo; mục 4 ghi các thay đổi so với bản tách file trước.
+`index.js` là điểm khởi động; mã ứng dụng nằm trong `src/` theo kiến trúc phân tầng routes → controllers → repositories (Hình 3.2 của báo cáo). Hệ thống hiện thực FR-01 đến FR-06 và phân quyền NFR-06 của báo cáo.
 
 Repository gồm hai phần của đồ án "Hệ thống quản lý thiết bị y tế" (quy trình bảo trì QT.QLD.09.01):
 
@@ -85,15 +85,11 @@ Mọi API trừ `POST /api/login` đều yêu cầu header `Authorization: Beare
 | U4 | `POST /api/v1/users`, `PATCH /api/v1/users/:id` | U4 | Tạo tài khoản, đổi vai trò, khóa tài khoản, đặt lại mật khẩu |
 | Khác | `GET /api/devices`, `/api/v1/users`, `/api/v1/departments`, `/api/v1/notification` | Tất cả | Danh mục tham chiếu |
 
-Đường dẫn cũ vẫn chạy: `/v2/...`, số ít `/equipment/...`, `/failure`, `/equipments/repair`, `/repairs` (báo hỏng); `/inspections`, `/maintenances` trả cùng dữ liệu với `/history`.
+Các đường dẫn tương đương: `/v2/...`, số ít `/equipment/...`, `/failure`, `/equipments/repair`, `/repairs` (báo hỏng); `/inspections`, `/maintenances` trả cùng dữ liệu với `/history`.
 
 `GET /api/v1/auto-seed` **xóa toàn bộ bảng thiết bị** để tạo dữ liệu mẫu; chỉ U4 gọi được và chỉ khi `.env` có `ALLOW_SEED=true`.
 
-## 4. Thay đổi so với bản tách file trước
+## 4. Giới hạn
 
-- Đăng nhập thật bằng bảng `users` (mật khẩu băm scrypt, JWT HS256 hết hạn sau `JWT_EXPIRES_HOURS`), thay cho tài khoản và token cố định.
-- Phân quyền theo bốn vai trò ở mọi API; U1 bị giới hạn theo khoa.
-- Báo hỏng chờ MySQL hoàn tất, ghi trạng thái và thông báo trong một giao dịch, lưu `reason`, `critical_level`, `date_failure`; trả 201 khi thành công.
-- Lịch sử thiết bị lấy từ dữ liệu thật thay cho danh sách nhân viên mẫu (`src/data/demo-staff.js` không còn được dùng).
-- Thêm kiểm tra sơ bộ, nghiệm thu, cảnh báo bảo dưỡng, tạo/sửa hồ sơ, quản lý tài khoản.
-- Chi tiết khoa/phòng (`/departments/:id`) vẫn là dữ liệu mẫu như bản gốc; Web Push chưa làm, thông báo hiện ở màn hình Thông báo của ứng dụng.
+- Chi tiết khoa/phòng (`/departments/:id`) dùng dữ liệu mẫu.
+- Chưa có Web Push; thông báo hiện ở màn hình Thông báo của ứng dụng.
