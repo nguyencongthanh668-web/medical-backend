@@ -6,7 +6,8 @@ import 'package:medical_device_tracking/network/dio_config/dio_config.dart';
 import 'package:medical_device_tracking/network/url/app_url.dart';
 
 class GetCountDevice {
-  static Future<int> getCountDevice() async {
+  /// Trả về null khi không lấy được số liệu.
+  static Future<int?> getCountDevice() async {
     final dio = getIt<DioConfig>().dio;
     final String getCountDevice = EndPoints.getCountDevice;
 
@@ -20,7 +21,7 @@ class GetCountDevice {
       }
 
       else {
-        return 0;
+        return null;
       }
     }
 
@@ -28,14 +29,14 @@ class GetCountDevice {
       log(e.toString());
       log(s.toString());
 
-      return 0;
+      return null;
     }
 
     catch(e,s) {
       log(e.toString());
       log(s.toString());
 
-      return 0;
+      return null;
     }
   }
 }

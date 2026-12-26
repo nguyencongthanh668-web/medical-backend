@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:medical_device_tracking/features/get_base_url/get_base_url.dart';
 import 'package:medical_device_tracking/features/token_storage/token_storage.dart';
 import 'package:medical_device_tracking/network/url/app_url.dart';
@@ -15,7 +16,7 @@ class DioConfig {
       )
     );
 
-    dio.interceptors.add(
+    if (kDebugMode) dio.interceptors.add(
       LogInterceptor(
         requestUrl: true,
         requestHeader: true,

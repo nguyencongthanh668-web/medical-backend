@@ -11,6 +11,22 @@ import 'package:medical_device_tracking/network/url/app_url.dart';
 class NotificationCubit extends Cubit<NotificationState> {
   NotificationCubit() : super(NotificationState(status: NotificationStatus.initial));
 
+  /// Tải lại thông báo mà không xóa danh sách trên màn hình; trả về null khi lỗi mạng.
+  Future<List<NotificationModel>?> refresh() async {
+    try {
+      final response = await getIt<DioConfig>().dio.get(EndPoints.getNotification);
+      final data = NotificationResponse.fromJson(response.data).data;
+
+      if (!isClosed && state.status != NotificationStatus.loading) {
+        emit(state.copyWith(status: NotificationStatus.success, listNotification: data));
+      }
+      return data;
+    } catch (e) {
+      log(e.toString());
+      return null;
+    }
+  }
+
   Future<void> getNotification() async {
     final String notificationEnPoints = EndPoints.getNotification;
     final dio = getIt<DioConfig>().dio;

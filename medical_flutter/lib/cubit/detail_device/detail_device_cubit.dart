@@ -10,7 +10,23 @@ import 'package:medical_device_tracking/network/url/app_url.dart';
 class DetailDeviceCubit extends Cubit<DetailDeviceState> {
   DetailDeviceCubit() : super(DetailDeviceState(status: DetailDeviceLoadStatus.initial));
 
+  int? _currentId;
+
+  /// Tải lại hồ sơ đang mở mà không xóa nội dung trên màn hình.
+  Future<void> refresh({required int id}) async {
+    try {
+      final response = await getIt<DioConfig>().dio.get('${EndPoints.getCountDevice}/$id');
+      final data = DeviceDetailModel.fromJson(response.data['data']);
+
+      if (isClosed || _currentId != id || state.status == DetailDeviceLoadStatus.loading) return;
+      emit(state.copyWith(status: DetailDeviceLoadStatus.success, deviceInfo: data));
+    } catch (e) {
+      log(e.toString());
+    }
+  }
+
   Future<void> getDetailDevice({required int id}) async {
+    _currentId = id;
     emit(state.copyWith(
       status: DetailDeviceLoadStatus.loading
     ));

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:medical_device_tracking/cubit/detail_device/detail_device_cubit.dart';
@@ -30,12 +32,24 @@ class DetailDeviceScreen extends StatefulWidget {
 
 class _DetailDeviceScreenState extends State<DetailDeviceScreen> {
   
+  Timer? _timer;
+
   @override
   void initState() {
     super.initState();
     context.read<DetailDeviceCubit>().getDetailDevice(id: widget.deviceId);
     context.read<HistoryCubit>().load(widget.deviceId);
     context.read<GetDetailDepartmentProvider>().getDetailDepartment(id: widget.departmentId);
+    _timer = Timer.periodic(const Duration(seconds: 5), (_) {
+      context.read<DetailDeviceCubit>().refresh(id: widget.deviceId);
+      context.read<HistoryCubit>().refresh(widget.deviceId);
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
   }
   
   @override

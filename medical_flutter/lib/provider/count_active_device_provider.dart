@@ -7,7 +7,9 @@ class CountActiveDeviceProvider extends ChangeNotifier {
   int get countActiveDevice => _countActiveDevice;
 
   Future<void> getCountActiveDevice() async {
-    final int count = await GetCountActiveDevice.getCountActiveDevice();
+    final int? count = await GetCountActiveDevice.getCountActiveDevice();
+
+    if (count == null || count == _countActiveDevice) return;
 
     _countActiveDevice = count;
 

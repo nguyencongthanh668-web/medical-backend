@@ -6,7 +6,9 @@ class CountDeviceProvider extends ChangeNotifier {
   int get countDevice => _countDevice;
 
   Future<void> getCountDevice() async {
-    final int count = await GetCountDevice.getCountDevice();
+    final int? count = await GetCountDevice.getCountDevice();
+
+    if (count == null || count == _countDevice) return;
 
     _countDevice = count;
 

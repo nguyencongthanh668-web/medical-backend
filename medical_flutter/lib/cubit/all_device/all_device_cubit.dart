@@ -48,6 +48,34 @@ class AllDeviceCubit extends Cubit<AllDeviceState> {
     }
   }
 
+  /// Tải lại trang đang xem mà không xóa danh sách trên màn hình; lỗi mạng thì giữ dữ liệu cũ.
+  Future<void> refresh() async {
+    if (state.status == AllDeviceLoadingStatus.loading) return;
+    final page = state.pageIndex;
+    final query = state.queryStatus;
+
+    try {
+      final response = await getIt<DioConfig>().dio.get(
+        EndPoints.getListDevice,
+        queryParameters: {
+          'page': page,
+          if (query != DeviceStatus.all) 'status': query.name,
+        },
+      );
+      final data = ListDeviceResponse.fromJson(response.data);
+
+      if (isClosed || state.status == AllDeviceLoadingStatus.loading) return;
+      if (state.pageIndex != page || state.queryStatus != query) return;
+
+      emit(state.copyWith(
+        status: AllDeviceLoadingStatus.success,
+        listDevice: data.data.data,
+      ));
+    } catch (e) {
+      log(e.toString());
+    }
+  }
+
   Future<void> getListDevice({required int page, String? status}) async {
     emit(state.copyWith(
       status: AllDeviceLoadingStatus.loading,
